@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GTA Gun Van Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    .box {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>GTA Gun Van Tracker</h1>
+
+<div class="box">
+  <h2>Today's Location</h2>
+  <p id="locationText">No location set</p>
+</div>
+
+<div class="box">
+  <h3>Update Location</h3>
+  <input type="text" id="locationInput" placeholder="Enter location">
+  <br>
+  <button onclick="saveLocation()">Save</button>
+</div>
+
+<script>
+  function saveLocation() {
+    const location = document.getElementById("locationInput").value;
+    if (location.trim() === "") return;
+
+    const today = new Date().toDateString();
+    localStorage.setItem("gunvan_" + today, location);
+    loadLocation();
+    document.getElementById("locationInput").value = "";
+  }
+
+  function loadLocation() {
+    const today = new Date().toDateString();
+    const saved = localStorage.getItem("gunvan_" + today);
+
+    if (saved) {
+      document.getElementById("locationText").innerText = saved;
+    } else {
+      document.getElementById("locationText").innerText = "No location set";
+    }
+  }
+
+  loadLocation();
+</script>
+
+</body>
+</html>
